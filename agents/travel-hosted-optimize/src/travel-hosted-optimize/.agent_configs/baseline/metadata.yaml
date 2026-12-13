@@ -1,4 +1,5 @@
+name: travel-hosted-optimize-demo
 model: gpt-4-1-mini
 instruction_file: instructions.md
-skill_dir: ../../skills
+skill_dir: skills
 tool_file: tools.json

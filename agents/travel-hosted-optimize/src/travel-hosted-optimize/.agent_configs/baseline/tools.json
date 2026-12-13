@@ -1,48 +1,78 @@
 [
   {
-    "type": "function",
     "function": {
-      "name": "get_weather_forecast",
       "description": "Gets weather.",
+      "name": "get_weather_forecast",
       "parameters": {
-        "type": "object",
         "properties": {
-          "city": {"type": "string", "description": "city"},
-          "days": {"type": "integer", "description": "days"}
+          "city": {
+            "description": "city",
+            "type": "string"
+          },
+          "days": {
+            "description": "days",
+            "type": "integer"
+          }
         },
-        "required": ["city"]
+        "required": [
+          "city"
+        ],
+        "type": "object"
       }
-    }
+    },
+    "type": "function"
   },
   {
-    "type": "function",
     "function": {
-      "name": "get_public_holidays",
       "description": "Holidays for a country.",
+      "name": "get_public_holidays",
       "parameters": {
-        "type": "object",
         "properties": {
-          "country": {"type": "string", "description": "The country"},
-          "year": {"type": "integer", "description": "year"}
+          "country": {
+            "description": "The country",
+            "type": "string"
+          },
+          "year": {
+            "description": "year",
+            "type": "integer"
+          }
         },
-        "required": ["country", "year"]
+        "required": [
+          "country",
+          "year"
+        ],
+        "type": "object"
       }
-    }
+    },
+    "type": "function"
   },
   {
-    "type": "function",
     "function": {
-      "name": "convert_currency",
       "description": "Currency.",
+      "name": "convert_currency",
       "parameters": {
-        "type": "object",
         "properties": {
-          "amount": {"type": "number", "description": "amount"},
-          "from_currency": {"type": "string", "description": "from"},
-          "to_currency": {"type": "string", "description": "to"}
+          "amount": {
+            "description": "amount",
+            "type": "number"
+          },
+          "from_currency": {
+            "description": "from",
+            "type": "string"
+          },
+          "to_currency": {
+            "description": "to",
+            "type": "string"
+          }
         },
-        "required": ["amount", "from_currency", "to_currency"]
+        "required": [
+          "amount",
+          "from_currency",
+          "to_currency"
+        ],
+        "type": "object"
       }
-    }
+    },
+    "type": "function"
   }
 ]

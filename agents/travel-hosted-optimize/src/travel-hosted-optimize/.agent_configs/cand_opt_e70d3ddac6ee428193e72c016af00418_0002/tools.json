@@ -1,0 +1,78 @@
+[
+  {
+    "function": {
+      "description": "Gets weather.",
+      "name": "get_weather_forecast",
+      "parameters": {
+        "properties": {
+          "city": {
+            "description": "city",
+            "type": "string"
+          },
+          "days": {
+            "description": "days",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "city"
+        ],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Holidays for a country.",
+      "name": "get_public_holidays",
+      "parameters": {
+        "properties": {
+          "country": {
+            "description": "The country",
+            "type": "string"
+          },
+          "year": {
+            "description": "year",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "country",
+          "year"
+        ],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Currency.",
+      "name": "convert_currency",
+      "parameters": {
+        "properties": {
+          "amount": {
+            "description": "amount",
+            "type": "number"
+          },
+          "from_currency": {
+            "description": "from",
+            "type": "string"
+          },
+          "to_currency": {
+            "description": "to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "amount",
+          "from_currency",
+          "to_currency"
+        ],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  }
+]

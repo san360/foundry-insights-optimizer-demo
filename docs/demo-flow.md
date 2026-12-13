@@ -251,6 +251,26 @@ instructions, skills and tool descriptions without touching the code."
    Show the instructions diff printed by `apply`, the new `tools.json` descriptions and the improved skill.
 5. Show **versions 1 and 2** of the hosted agent in the portal.
 
+### What we got on the first runs
+
+Hosted agent (`travel-budget-rubric`, judge and optimizer `gpt-5.4`, 3 candidates, ~24 min):
+
+```text
+Candidate               Score  Cost/task  Strategy
+baseline                0.467   $0.00037  -
+candidate_1             0.513   $0.00081  instructions
+candidate_2 ★           0.527   $0.00064  skills
+candidate_3             0.478   $0.00103  skills, tools
+```
+
+The winner rewrote `skills/trip-budget/SKILL.md` from 2 lines into a full procedure (ask for missing
+destination/duration/travellers, category table with a total row, explicit arithmetic, only grounded weather
+and holiday facts). +0.06 is a *moderate* improvement; note the cost per task roughly doubled.
+
+Prompt agent (`itinerary-rubric`, same models, 3 candidates): baseline **0.563** → best **0.665** (+0.10,
+*significant*). This run was started from the CLI so it is ready in the **Optimize** tab before the demo; open
+it and use **Promote candidate** to create version 2 live.
+
 ---
 
 ## Part 6 – Close the loop
