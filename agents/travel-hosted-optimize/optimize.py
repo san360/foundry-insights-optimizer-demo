@@ -1,6 +1,7 @@
 """Start an Agent Optimizer run for the hosted agent (wraps `azd ai agent optimize`).
 
-The optimizer evaluates the deployed baseline on evals/travel-hosted-eval.jsonl, generates candidates
+The optimizer evaluates the deployed baseline on evals/travel-hosted-eval.jsonl with the rubric evaluator
+`travel-budget-rubric` (created once by `azd ai eval generate`, see docs/demo-flow.md), generates candidates
 (instructions.md, skills/, tools.json descriptions, optional model choice), scores them and ranks them.
 
 Usage:
@@ -28,7 +29,7 @@ def main() -> None:
     a = p.parse_args()
     cmd = [shutil.which("azd") or "azd", "ai", "agent", "optimize",
            "--dataset", "evals/travel-hosted-eval.jsonl",
-           "--evaluator", "builtin.task_adherence",
+           "--evaluator", "travel-budget-rubric",
            "--eval-model", env("EVAL_MODEL_DEPLOYMENT"),
            "--optimize-model", env("OPTIMIZATION_MODEL_DEPLOYMENT"),
            "--max-candidates", str(a.max_candidates),

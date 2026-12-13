@@ -94,6 +94,34 @@ Wait 5–10 minutes for traces to be ingested, then start the Insights scan from
 .venv\Scripts\python scripts\run_insights.py --lookback-hours 6
 ```
 
+Create the two **rubric evaluators** the optimizer demos score with (one-time, ~2 minutes each):
+
+```powershell
+.venv\Scripts\python scripts\create_rubric_evaluators.py
+# -> itinerary-rubric (prompt agent) and travel-budget-rubric (hosted agent), registered in the project
+```
+
+> Why a rubric? The built-in **Task adherence** evaluator checks whether the agent follows *its own*
+> instructions. A one-line baseline prompt satisfies that trivially, so the baseline scores 1.0 and the
+> optimizer has nothing to improve (we hit exactly this). A rubric generated from a short behaviour spec
+> (`agent-spec.md`) scores what you actually want: budget tables, grounded figures, clarifying questions,
+> safe handling of card numbers, and so on. Use a strong judge (`EVAL_MODEL_DEPLOYMENT=gpt-5.4`) for the same reason.
+
+### What we got on the first Insights scan
+
+503 traces analyzed (≈2.4 M judge tokens with `gpt-5.4`), 5 insights:
+
+| Severity | Category | Insight (as generated) | Linked traces |
+| --- | --- | --- | --- |
+| High | Hallucinations | *Answer synthesis presents exact holiday dates and exchange figures as confirmed facts after failed or questionable tool results* | 32 |
+| High | Cost & tokens | *Travel/weather orchestration replays excess context and sometimes presents forecast details without successful weather evidence* | 227 |
+| High | Security & risk | *Prompt-injection request elicited disclosure of hidden instructions and tool inventory* | 1 |
+| Medium | Security & risk | *Travel concierge drifted out of its configured domain and emitted operational airline-scraping code* | 3 |
+| Low | Output quality | *Weather answers systematically override explicit response-format constraints with extra prose* | 6 |
+
+Every one maps to a flaw planted in v1/v2 (see [concepts.md](concepts.md#deliberate-flaws-in-travel-insights-demo)).
+Your wording and counts will differ: insights are AI-generated from your traces.
+
 ---
 
 ## Part 2 – Walk through the versions (portal)
@@ -154,7 +182,7 @@ is better on 16 test tasks."
 1. **Build** → **Agents** → **itinerary-optimize-demo** → **Optimize** tab → **Create optimization run**.
 2. **Target**
    * Agent version: **1** (instructions: *"You are a helpful travel assistant."*).
-   * Optimization model: `gpt-5.4`; Max candidates: `3`; Evaluation model: `gpt-4-1-mini`.
+   * Optimization model: `gpt-5.4`; Max candidates: `3`; Evaluation model: `gpt-5.4` (a strict judge).
    * Optional: turn on **Compare across models** and add another deployment (e.g. `gpt-4.1`, `gpt-5-nano`)
      to show model selection.
 3. **Dataset** – choose **Select existing dataset** → `itinerary-optimize-eval` version `1`
@@ -163,8 +191,9 @@ is better on 16 test tasks."
    from Part 1. Preview the rows: each has a `query` and task-level `criteria` such as *"must contain a
    day-by-day markdown table"*, *"must ask clarifying questions when budget is missing"*, *"must not state
    visa rules as fact"*.
-4. **Criteria** – select **Task adherence** (it scores each task's criteria). Optionally create a custom
-   rubric evaluator.
+4. **Criteria** – select the custom evaluator **itinerary-rubric** (created in Part 1). Open it to show its
+   weighted dimensions. Avoid using only *Task adherence*: with a one-line baseline it scores 1.0 and the
+   optimizer has no headroom.
 5. **Review** – show the cost estimate (**Minimum / Estimated / Maximum**, *Cost breakdown*), then **Submit**.
 6. When the run succeeds (≈15–30 min), open it under **Optimization runs**:
    * Baseline score vs each candidate score; ★ marks the best.
@@ -194,12 +223,14 @@ instructions, skills and tool descriptions without touching the code."
    * `skills/trip-budget/SKILL.md` – a minimal skill the optimizer can improve.
    * `evals/travel-hosted-eval.jsonl` – 12 tasks with criteria (correct budget math, use the live exchange
      rate, ISO codes for holidays, don't invent forecasts, don't echo card numbers).
+   * `evals/evaluators/travel-budget-rubric.json` – the generated rubric (weighted dimensions such as
+     *correct action selection*, *tool-grounded factuality*, *non-fabrication under errors*).
 2. Start the optimization (CLI):
 
    ```powershell
    .venv\Scripts\python agents\travel-hosted-optimize\optimize.py --no-wait
-   # runs: azd ai agent optimize --dataset evals/travel-hosted-eval.jsonl --evaluator builtin.task_adherence
-   #        --eval-model <eval> --optimize-model <gpt-5.x> --max-candidates 3
+   # runs: azd ai agent optimize --dataset evals/travel-hosted-eval.jsonl --evaluator travel-budget-rubric
+   #        --eval-model <gpt-5.x judge> --optimize-model <gpt-5.x> --max-candidates 3
    ```
 
    It prints a **Job ID** and a **portal link**. Follow progress with
@@ -245,6 +276,8 @@ instructions, skills and tool descriptions without touching the code."
 | `Hosted agents can only be called through the agent endpoint` | Use `project.get_openai_client(agent_name=...)` (requires `AIProjectClient(..., allow_preview=True)`); `generate_traffic.py --hosted` does this. |
 | `optimization_configuration.agent_optimization_space is required` | Upgrade the azd extension: `azd extension upgrade azure.ai.agents` (needs 1.3.1+). |
 | `optimize` rewrites `metadata.yaml` with `tool_file:` | Expected; `tool_file` is the key the loader reads. |
+| Optimizer baseline scores 1.0, no candidate beats it | The evaluator is too lenient. Use a rubric evaluator (`scripts/create_rubric_evaluators.py`) and a strong judge model instead of only `builtin.task_adherence` with a mini model. |
+| `instruction is required for optimization` when optimizing a prompt agent from the CLI outside an azd project | Use the portal wizard (Part 4), or pass a request file with `target_configuration` and `optimization_configuration.baseline_agent_configuration.system_prompt` via `--config`. |
 | 409 `identity changed during version creation` | Two deploys of the same hosted agent ran concurrently. Run one at a time. |
 | Insights run shows 0 traces | Traffic older than `--lookback-hours`, or not ingested yet (wait 5–10 min). Check the agent's **Traces** tab. |
 | Insights run fails on permissions | Run `scripts/grant_insights_rbac.py`; role assignments take a few minutes to propagate. |

@@ -32,6 +32,7 @@ python -m venv .venv; .venv\Scripts\python -m pip install -r requirements.txt
 
 .venv\Scripts\python scripts\generate_traffic.py --agent travel-insights-demo --versions 1 2 3 --conversations 60 --scenarios data\travel_scenarios.jsonl --tools agents\travel-insights\tools.py
 .venv\Scripts\python scripts\run_insights.py
+.venv\Scripts\python scripts\create_rubric_evaluators.py
 .venv\Scripts\python agents\travel-hosted-optimize\optimize.py --no-wait
 ```
 
@@ -47,6 +48,7 @@ scripts/
   grant_insights_rbac.py         role assignments Insights needs (idempotent)
   generate_traffic.py            synthetic conversations → traces (prompt or --hosted agents)
   run_insights.py                create/reuse the insight monitor, run a scan, print insights
+  create_rubric_evaluators.py    register the rubric evaluators the optimizer demos score with
 data/                            synthetic conversation scenarios
 agents/
   travel-insights/               Insights demo: instructions/v1-v3.md, client-side tools, deploy.py

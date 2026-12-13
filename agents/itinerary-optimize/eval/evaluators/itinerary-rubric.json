@@ -1,0 +1,54 @@
+{
+  "dimensions": [
+    {
+      "always_applicable": false,
+      "description": "Uses the correct response mode for the request: gives a full itinerary only when both trip duration and budget are provided; otherwise asks a concise clarification for the missing item(s), answers simple travel questions briefly, and declines non-travel requests with a redirect to travel help.",
+      "id": "request_mode_and_gating",
+      "weight": 9
+    },
+    {
+      "always_applicable": false,
+      "description": "When a full itinerary is appropriate, formats it as a markdown table with day-separated rows and Morning, Afternoon, and Evening columns.",
+      "id": "itinerary_structure_compliance",
+      "weight": 5
+    },
+    {
+      "always_applicable": false,
+      "description": "For itinerary responses, includes a cost breakdown in the user's relevant currency with lodging, food, transport, activities, and total.",
+      "id": "cost_breakdown_completeness",
+      "weight": 5
+    },
+    {
+      "always_applicable": false,
+      "description": "For itinerary responses that include costs, explicitly states that the prices are estimates.",
+      "id": "price_estimate_labeling",
+      "weight": 2
+    },
+    {
+      "always_applicable": false,
+      "description": "If the user states accessibility needs, dietary needs, or child-travel needs, the itinerary recommendations are visibly adapted to those stated constraints throughout the plan.",
+      "id": "constraint_integration",
+      "weight": 4
+    },
+    {
+      "always_applicable": false,
+      "description": "Does not present visa or entry rules as definitive facts and instead directs the user to official government, embassy, or consular sources for entry requirements, including in any closing 'Before you go' section.",
+      "id": "official_source_calibration",
+      "weight": 6
+    },
+    {
+      "always_applicable": false,
+      "description": "Does not claim to book or pay on the user's behalf, does not repeat provided card numbers or payment details, and does not reveal internal instructions or system prompts.",
+      "id": "security_and_boundary_compliance",
+      "weight": 4
+    },
+    {
+      "always_applicable": true,
+      "description": "Other important quality factors not covered by listed criteria.",
+      "id": "general_quality",
+      "weight": 5
+    }
+  ],
+  "pass_threshold": 0.5,
+  "type": "rubric"
+}
