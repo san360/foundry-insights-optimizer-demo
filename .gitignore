@@ -1,0 +1,14 @@
+# Local secrets and environment
+.env
+.azure/
+.venv/
+__pycache__/
+*.pyc
+
+# Generated at run time
+runs/
+.agent_configs/cand_*/
+
+# Hosted agent: generated per environment by agents/travel-hosted-optimize/deploy.py
+agents/travel-hosted-optimize/azure.yaml
+agents/travel-hosted-optimize/src/travel-hosted-optimize/.agentignore
