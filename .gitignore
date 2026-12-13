@@ -14,5 +14,5 @@ runs/
 agents/travel-hosted-optimize/azure.yaml
 agents/travel-hosted-optimize/src/travel-hosted-optimize/.agentignore
 
-# Hosted optimizer: zd ai agent optimize rewrites the baseline metadata.yaml (skill_dir: skills, name) and
+# Hosted optimizer: zd ai agent optimize rewrites the baseline metadata.yaml (skill_dir: skills, name) and
 # copies skills/ into it; that is expected locally. Restore with "git checkout -- .agent_configs/baseline" if wanted.
