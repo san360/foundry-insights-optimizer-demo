@@ -1,0 +1,10 @@
+evaluators:
+  - name: itinerary-rubric
+    source: ./evaluators/itinerary-rubric.json
+    displayName: itinerary-rubric
+    categories:
+      - quality
+      - agents
+    supportedEvaluationLevels:
+      - turn
+      - conversation

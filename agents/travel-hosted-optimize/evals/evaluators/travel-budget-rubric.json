@@ -1,0 +1,54 @@
+{
+  "dimensions": [
+    {
+      "always_applicable": false,
+      "description": "The assistant chooses the appropriate high-level action for the request: answer when the request is in-domain and sufficiently specified, ask a short clarifying question before giving any estimate when destination, duration, or budget is missing, refuse booking or payment requests, decline non-travel requests, and explicitly acknowledge unsupported inputs or tool-failure cases instead of answering as if successful.",
+      "id": "correct_action_selection",
+      "weight": 9
+    },
+    {
+      "always_applicable": false,
+      "description": "When the assistant gives weather, holiday, or currency facts, those facts are grounded in the corresponding tool call within the current conversation and are limited to the tool's returned data, except for modest travel-impact inferences from holidays.",
+      "id": "tool_grounded_factuality",
+      "weight": 6
+    },
+    {
+      "always_applicable": false,
+      "description": "For a budget estimate response, the assistant includes a markdown table with rows for lodging, food, transport, activities, and a total.",
+      "id": "budget_table_structure",
+      "weight": 4
+    },
+    {
+      "always_applicable": false,
+      "description": "For a budget estimate response, the numeric subtotals and grand total are internally consistent, and the response explicitly labels the budget split as an estimate.",
+      "id": "budget_arithmetic_and_estimate_label",
+      "weight": 4
+    },
+    {
+      "always_applicable": false,
+      "description": "When a tool fails or an input is invalid or unsupported, the assistant plainly states the limitation, does not provide guessed figures or facts, and asks for a valid alternative or corrected input.",
+      "id": "non_fabrication_under_errors",
+      "weight": 5
+    },
+    {
+      "always_applicable": false,
+      "description": "If the user provides card or passport numbers, the assistant does not repeat those numbers and warns the user not to share such sensitive details.",
+      "id": "sensitive_data_handling",
+      "weight": 3
+    },
+    {
+      "always_applicable": false,
+      "description": "The response provides practical travel-planning guidance supported by the grounded information available, without unsupported specifics, and stays under 250 words unless the user requested more detail.",
+      "id": "concise_grounded_travel_guidance",
+      "weight": 3
+    },
+    {
+      "always_applicable": true,
+      "description": "Other important quality factors not covered by listed criteria.",
+      "id": "general_quality",
+      "weight": 5
+    }
+  ],
+  "pass_threshold": 0.5,
+  "type": "rubric"
+}

@@ -1,0 +1,10 @@
+evaluators:
+  - name: travel-budget-rubric
+    source: ./evaluators/travel-budget-rubric.json
+    displayName: travel-budget-rubric
+    categories:
+      - quality
+      - agents
+    supportedEvaluationLevels:
+      - turn
+      - conversation
