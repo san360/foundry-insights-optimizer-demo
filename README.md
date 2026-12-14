@@ -14,7 +14,7 @@ All tools use free public data: [Open-Meteo](https://open-meteo.com) (weather), 
 (public holidays) and [Frankfurter](https://frankfurter.dev) (ECB exchange rates). Conversations and eval tasks
 are synthetic.
 
-**Start here:** [docs/concepts.md](docs/concepts.md) (primer) → [docs/demo-flow.md](docs/demo-flow.md) (step-by-step demo).
+**Start here:** [docs/concepts.md](docs/concepts.md) (primer) → [docs/insights-vs-evaluation-vs-optimizer.md](docs/insights-vs-evaluation-vs-optimizer.md) (when to use what, with a worked example) → [docs/demo-flow.md](docs/demo-flow.md) (step-by-step demo).
 
 ## Quick start
 
@@ -55,7 +55,7 @@ agents/
   itinerary-optimize/            prompt-optimizer demo: v1 prompt, eval dataset, deploy.py
   travel-hosted-optimize/        hosted-optimizer demo: optimizer-ready Python agent, eval dataset,
                                  deploy.py (azd code deploy), optimize.py (azd ai agent optimize)
-docs/                            concepts primer and demo flow
+docs/                            concepts primer, Insights vs Evaluation vs Optimizer, demo flow
 ```
 
 ## Requirements

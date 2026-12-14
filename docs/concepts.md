@@ -18,6 +18,8 @@ agent in production ──► traces (OpenTelemetry → Application Insights)
 * **Insights** tells you *what* to fix, from real traffic.
 * **Optimizer** finds *how* to fix it, measured against a dataset, and produces a new agent version.
 
+How these differ from **Evaluation**, and when to use which (with a worked example): [insights-vs-evaluation-vs-optimizer.md](insights-vs-evaluation-vs-optimizer.md).
+
 ## Vocabulary
 
 | Term | Meaning |
